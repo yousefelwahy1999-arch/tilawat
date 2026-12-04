@@ -2404,15 +2404,10 @@
 
   function signInWith(provider) {
     if (!firebaseOn) { $("#authError").textContent = t("cfgMissing"); return; }
-    auth.signInWithPopup(provider)
-      .then(function () { closeModal("authModal"); })
-      .catch(function (err) {
-        if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
-          auth.signInWithRedirect(provider);
-          return;
-        }
-        $("#authError").textContent = authErrorText(err);
-      });
+    // Full-page redirect to Google: avoids the popup losing the sign-in result on GitHub Pages
+    auth.signInWithRedirect(provider).catch(function (err) {
+      $("#authError").textContent = authErrorText(err);
+    });
   }
 
   function sendReset() {
