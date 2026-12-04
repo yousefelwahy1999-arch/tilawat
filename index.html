@@ -2401,8 +2401,6 @@
     if (!/^\S+@\S+\.\S+$/.test(email)) { $("#authError").textContent = authErrorText({ code: "auth/invalid-email" }); return; }
     if (pass.length < 6) { $("#authError").textContent = authErrorText({ code: "auth/weak-password" }); return; }
 
-    if (authMode === "signup") { startSignup(email, pass); return; }
-
     if (firebaseOn) {
       var fp = authMode === "login"
         ? auth.signInWithEmailAndPassword(email, pass)
