@@ -2303,7 +2303,7 @@
         photo: data.photo || user.photoURL || ""
       }, data.favs);
       toast(t("loggedIn"));
-    }).catch(function () { toast(t("cloudErr")); });
+    }).catch(function (err) { console.error(err); toast(t("cloudErr") + " [" + ((err && (err.code || err.message)) || "?") + "]"); });
   }
 
   // Saves the signed-in user's name, photo and favorites (local storage or Firebase)
