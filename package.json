@@ -1,0 +1,22 @@
+{
+  "name": "tilawat",
+  "productName": "تلاوات القرآن الكريم",
+  "version": "1.0.0",
+  "description": "Quran recitations by sheikhs, page by page",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.yousef.tilawat",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "index.html", "package.json"],
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg" }
+  }
+}

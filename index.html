@@ -2215,7 +2215,6 @@
   var pendingPhoto = null;
 
   function initFirebase() {
-    return false; // accounts are saved on this device; Firebase sign-in is switched off
     if (typeof firebase === "undefined" || FIREBASE_CONFIG.apiKey.indexOf("YOUR_") === 0) return false;
     try {
       if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
@@ -2404,7 +2403,10 @@
     if (firebaseOn) {
       var fp = authMode === "login"
         ? auth.signInWithEmailAndPassword(email, pass)
-        : auth.createUserWithEmailAndPassword(email, pass);
+        : auth.createUserWithEmailAndPassword(email, pass).catch(function (err) {
+            if (err && err.code === "auth/email-already-in-use") return auth.signInWithEmailAndPassword(email, pass);
+            throw err;
+          });
       fp.then(function () { closeModal("authModal"); })
         .catch(function (err) { $("#authError").textContent = authErrorText(err); });
       return;
