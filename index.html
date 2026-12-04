@@ -2290,20 +2290,27 @@
 
   function handleFirebaseUser(user) {
     if (!user) { setUser(null, emptyFavs()); return; }
+    // Show the signed-in account (name and Google photo) straight away, so the header never depends on the cloud
+    var base = { uid: user.uid, email: user.email || "", name: user.displayName || "", photo: user.photoURL || "" };
+    setUser(base, emptyFavs());
+    toast(t("loggedIn"));
+    // Then load the saved favorites from Firestore, if it is reachable
     var ref = db.collection("users").doc(user.uid);
     ref.get().then(function (snap) {
       if (snap.exists) return snap.data();
-      var fresh = { displayName: user.displayName || "", photo: "", favs: emptyFavs() };
+      var fresh = { displayName: base.name, photo: base.photo, favs: emptyFavs() };
       return ref.set(fresh).then(function () { return fresh; });
     }).then(function (data) {
       setUser({
         uid: user.uid,
-        email: user.email || "",
-        name: data.displayName || user.displayName || "",
-        photo: data.photo || user.photoURL || ""
+        email: base.email,
+        name: data.displayName || base.name,
+        photo: data.photo || base.photo
       }, data.favs);
-      toast(t("loggedIn"));
-    }).catch(function (err) { console.error(err); toast(t("cloudErr") + " [" + ((err && (err.code || err.message)) || "?") + "]"); });
+    }).catch(function (err) {
+      console.error(err);
+      toast(t("cloudErr") + " [" + ((err && (err.code || err.message)) || "?") + "]");
+    });
   }
 
   // Saves the signed-in user's name, photo and favorites (local storage or Firebase)
