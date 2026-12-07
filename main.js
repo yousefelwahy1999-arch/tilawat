@@ -7,7 +7,7 @@ function createWindow() {
     height: 860,
     minWidth: 900,
     minHeight: 600,
-    title: 'تلاوات القرآن الكريم',
+    title: 'تلاوات',
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true }
   });

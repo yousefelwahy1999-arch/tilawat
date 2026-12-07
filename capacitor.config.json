@@ -1,0 +1,11 @@
+{
+  "appId": "com.yousef.tilawat",
+  "appName": "تلاوات",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
